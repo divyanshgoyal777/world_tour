@@ -1,19 +1,50 @@
+const r = require("raylib");
+
 function setup() {
-    const world = {}
-    return world
+    const world = {
+        HEIGHT: 440,
+        WIDTH: 440,
+        TITLE: "Spain Flag",
+        FPS: 60,
+        flag: {
+            numOfStrips: 10,
+            stripY: 0,
+        },
+    };
+    world.flag.stripWidth = world.WIDTH / world.flag.numOfStrips;
+    r.SetTraceLogLevel(r.LOG_NONE);
+    r.InitWindow(world.WIDTH, world.HEIGHT, world.TITLE);
+    r.SetTargetFPS(world.FPS);
+
+    return world;
+}
+
+function drawSpainFlag(world) {
+    let stripX = 0;
+    for (let i = 0; i < world.flag.numOfStrips; i = i + 1) {
+        let color = (i % 2 === 0) ? r.GOLD : r.RED;
+        r.DrawRectangle(stripX, world.flag.stripY, world.flag.stripWidth, world.HEIGHT, color);
+        stripX = stripX + world.flag.stripWidth;
+    }
 }
 
 function draw(world) {
+    r.BeginDrawing();
+    r.ClearBackground(r.BLACK);
+    drawSpainFlag(world);
+    r.EndDrawing();
 }
 
-function loop() {
-    while(!r.WindowShouldClose()) {
-    // no update!
+function loop(world) {
+    while (!r.WindowShouldClose()) {
+        // no update!
         draw(world);
     }
 }
 
 function main() {
-    const world = setup()
+    const world = setup();
     loop(world);
 }
+
+main();
