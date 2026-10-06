@@ -30,11 +30,15 @@ function isPrime(n) {
     return checkIsPrime(n, 2);
 }
 
+function chooseColor(i) {
+    return isPrime(i) ? r.RED : r.WHITE;
+}
+
 function drawPoland(world) {
     let stripX = world.flag.gapWidth / 2;
     let stripY = 0
     for (let i = 0; i <= world.flag.numOfStrips; i = i + 1) {
-        let color = isPrime(i) ? r.RED : r.WHITE;
+        let color = chooseColor(i);
         r.DrawRectangle(stripX, stripY, world.flag.stripWidth, world.HEIGHT, color);
         stripX = stripX + world.flag.stripWidth + world.flag.gapWidth;
     }

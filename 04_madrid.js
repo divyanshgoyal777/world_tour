@@ -19,11 +19,15 @@ function setup() {
     return world;
 }
 
+function chooseColor(i) {
+    return (i % 2 === 0 && (i % 3 === 2 || i % 3 === 0)) ? r.RED : r.GOLD;
+}
+
 function drawMadrid(world) {
     let stripX = world.flag.gapWidth / 2;
     let stripY = 0
     for (let i = 1; i <= world.flag.numOfStrips; i = i + 1) {
-        let color = (i % 2 === 0 && (i % 3 === 2 || i % 3 === 0)) ? r.RED : r.GOLD;
+        let color = chooseColor(i);
         r.DrawRectangle(stripX, stripY, world.flag.stripWidth, world.HEIGHT, color);
         stripX = stripX + world.flag.stripWidth + world.flag.gapWidth;
     }

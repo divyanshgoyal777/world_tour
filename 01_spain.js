@@ -19,10 +19,14 @@ function setup() {
     return world;
 }
 
+function chooseColor(i) {
+    return (i % 2 === 0) ? r.GOLD : r.RED;
+}
+
 function drawSpainFlag(world) {
     let stripX = 0;
     for (let i = 0; i < world.flag.numOfStrips; i = i + 1) {
-        let color = (i % 2 === 0) ? r.GOLD : r.RED;
+        let color = chooseColor(i);
         r.DrawRectangle(stripX, world.flag.stripY, world.flag.stripWidth, world.HEIGHT, color);
         stripX = stripX + world.flag.stripWidth;
     }
