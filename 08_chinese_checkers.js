@@ -23,7 +23,7 @@ function setup() {
 }
 
 function chooseColor(i, j) {
-    return ((i + j) % 3 !== 0) ? r.RED : r.GOLD;
+    return ((i + j) % 3 === 1) ? r.RED : r.GOLD;
 }
 
 function drawChineseCheckers(world) {
