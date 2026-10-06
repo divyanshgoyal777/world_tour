@@ -12,6 +12,7 @@ function setup() {
         },
     };
     world.flag.stripWidth = Math.ceil(world.WIDTH / world.flag.numOfStrips - world.flag.gapWidth);
+
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(world.WIDTH, world.HEIGHT, world.TITLE);
     r.SetTargetFPS(world.FPS);
@@ -20,33 +21,32 @@ function setup() {
 }
 
 function fizzBuzz(n) {
-    if (n % 3 === 0) {
-        if (n % 5 === 0) {
-            return 0;
-        }
-        return r.GREEN;
-    }
-    if (n % 5 === 0) return r.RED;
-    return r.WHITE;
+    const isFizz = (n % 3 === 0);
+    const isBuzz = (n % 5 === 0);
+    if (isFizz && isBuzz) return { color1: r.RED, color2: r.GREEN };
+    if (isFizz) return { color1: r.GREEN };
+    if (isBuzz) return { color1: r.RED };
+    return { color1: r.WHITE };
 }
 
 function chooseColor(i) {
     return fizzBuzz(i);
 }
 
-function drawGradientRect(stripX, stripY, w) {
-    r.DrawRectangleGradientV(stripX, stripY, w.flag.stripWidth, w.HEIGHT, r.RED, r.GREEN);
+function drawGradientRect(stripX, stripY, w, c) {
+    r.DrawRectangleGradientV(stripX, stripY, w.flag.stripWidth, w.HEIGHT, c.color1, c.color2);
 }
 
 function drawItaly(world) {
     let stripX = world.flag.gapWidth / 2;
-    let stripY = 0
+    const stripY = 0;
+
     for (let i = 0; i <= world.flag.numOfStrips; i = i + 1) {
         let color = chooseColor(i);
-        if (color === 0) {
-            drawGradientRect(stripX, stripY, world);
+        if (color.color2) {
+            drawGradientRect(stripX, stripY, world, color);
         } else {
-            r.DrawRectangle(stripX, stripY, world.flag.stripWidth, world.HEIGHT, color);
+            r.DrawRectangle(stripX, stripY, world.flag.stripWidth, world.HEIGHT, color.color1);
         }
         stripX = stripX + world.flag.stripWidth + world.flag.gapWidth;
     }
