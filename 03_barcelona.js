@@ -11,7 +11,7 @@ function setup() {
             gapWidth: 4,
         },
     };
-    world.flag.stripWidth = world.WIDTH / world.flag.numOfStrips - world.flag.gapWidth;
+    world.flag.stripWidth = Math.ceil(world.WIDTH / world.flag.numOfStrips - world.flag.gapWidth);
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(world.WIDTH, world.HEIGHT, world.TITLE);
     r.SetTargetFPS(world.FPS);
