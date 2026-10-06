@@ -7,8 +7,8 @@ function setup() {
         TITLE: "China",
         FPS: 60,
         matrix: {
-            row: 8,
-            col: 8,
+            row: 10,
+            col: 11,
         },
     };
 
@@ -22,16 +22,16 @@ function setup() {
     return world;
 }
 
-function chooseColor(i, j) {
-    return ((i + j) % 2 !== 0) ? r.RED : r.GOLD;
+function chooseColor(row, col) {
+    return ((row + col) % 2 !== 0) ? r.RED : r.GOLD;
 }
 
 function drawChina(world) {
-    for (let i = 0; i <= world.matrix.row; i++) {
-        const cellY = i * world.matrix.cellHeight;
-        for (let j = 0; j <= world.matrix.col; j++) {
-            const cellX = j * world.matrix.cellWidth;
-            const color = chooseColor(i, j);
+    for (let row = 0; row <= world.matrix.row; row++) {
+        const cellY = row * world.matrix.cellHeight;
+        for (let col = 0; col <= world.matrix.col; col++) {
+            const cellX = col * world.matrix.cellWidth;
+            const color = chooseColor(row, col);
             r.DrawRectangle(cellX, cellY, world.matrix.cellWidth, world.matrix.cellHeight, color);
         }
     }
