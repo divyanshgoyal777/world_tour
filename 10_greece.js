@@ -7,8 +7,8 @@ function setup() {
         TITLE: "Greece",
         FPS: 60,
         matrix: {
-            row: 10,
-            col: 10,
+            row: 4,
+            col: 4,
         },
     };
 
