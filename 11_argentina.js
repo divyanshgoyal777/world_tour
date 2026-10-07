@@ -2,8 +2,8 @@ const r = require("raylib");
 
 function setup() {
     const world = {
-        HEIGHT: 800,
-        WIDTH: 800,
+        HEIGHT: 880,
+        WIDTH: 880,
         TITLE: "Argentina",
         FPS: 60,
         matrix: {
@@ -23,11 +23,7 @@ function setup() {
 }
 
 function chooseColor(i, j) {
-    return ((i % 5 === j % 5 && i % 5 !== 0) || (i + j) % 5 === 0 && i % 5 !== 0) ? r.WHITE : r.SKYBLUE;
-    // const str = "" + i + j;
-    // return ((str % 11 === 0 && str % 5 !== 0) || (str % 9 === 1 && str % 5 !== 0)) ? r.WHITE : r.SKYBLUE;
-    // return ((i % 5 === j && i % 5 !== 0) || (j % 5 === i && j % 5 !== 0) || (i == j && str % 5 !== 0)) ? r.WHITE : r.SKYBLUE;
-    // return (i == j && str % 5 !== 0) ? r.WHITE : r.SKYBLUE;
+    return ((i % 5 === j % 5 || (i + j) % 5 === 0) && i % 5 !== 0) ? r.WHITE : r.SKYBLUE;
 }
 
 function drawArgentina(world) {
